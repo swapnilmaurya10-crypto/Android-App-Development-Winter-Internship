@@ -305,21 +305,39 @@ function buildDocumentXml() {
   );
 
   // Quiet metadata grid (two columns, plain horizontal dividers)
-  const mW = [1650, 3390, 1650, 3390];
+  const mW = [1350, 3690, 1350, 3690];
   parts.push(
     table(
       [
         [
-          cell([p([run("Internship:", { bold: true, color: C.textSoft, size: 8.7 })], { after: 0 })], { width: mW[0], pad: { top: 45, bottom: 32, left: 0, right: 60 }, borders: { bottom: { color: C.ruleLight, sz: 4 } } }),
-          cell([p([run("YuvaIntern — 4-Week Winter Internship", { color: C.text, size: 8.7 })], { after: 0 })], { width: mW[1], pad: { top: 45, bottom: 32, left: 0, right: 60 }, borders: { bottom: { color: C.ruleLight, sz: 4 } } }),
-          cell([p([run("Duration:", { bold: true, color: C.textSoft, size: 8.7 })], { after: 0 })], { width: mW[2], pad: { top: 45, bottom: 32, left: 80, right: 60 }, borders: { bottom: { color: C.ruleLight, sz: 4 } } }),
-          cell([p([run("25 Dec 2026 – 22 Jan 2027", { color: C.text, size: 8.7 })], { after: 0 })], { width: mW[3], pad: { top: 45, bottom: 32, left: 0, right: 0 }, borders: { bottom: { color: C.ruleLight, sz: 4 } } }),
+          cell([p([run("Name:", { bold: true, color: C.textSoft, size: 8.7 })], { after: 0 })], { width: mW[0], pad: { top: 45, bottom: 30, left: 0, right: 60 }, borders: { bottom: { color: C.ruleLight, sz: 4 } } }),
+          cell([p([run("Swapnil Maurya", { color: C.text, bold: true, size: 8.7 })], { after: 0 })], { width: mW[1], pad: { top: 45, bottom: 30, left: 0, right: 60 }, borders: { bottom: { color: C.ruleLight, sz: 4 } } }),
+          cell([p([run("Date:", { bold: true, color: C.textSoft, size: 8.7 })], { after: 0 })], { width: mW[2], pad: { top: 45, bottom: 30, left: 80, right: 60 }, borders: { bottom: { color: C.ruleLight, sz: 4 } } }),
+          cell([p([run("December 29, 2026", { color: C.text, size: 8.7 })], { after: 0 })], { width: mW[3], pad: { top: 45, bottom: 30, left: 0, right: 0 }, borders: { bottom: { color: C.ruleLight, sz: 4 } } }),
         ],
         [
-          cell([p([run("Task:", { bold: true, color: C.textSoft, size: 8.7 })], { after: 0 })], { width: mW[0], pad: { top: 38, bottom: 45, left: 0, right: 60 }, borders: { bottom: { color: C.rule, sz: 6 } } }),
-          cell([p([run("Week 1 — Plan Your App (Task 1 of 4)", { color: C.text, size: 8.7 })], { after: 0 })], { width: mW[1], pad: { top: 38, bottom: 45, left: 0, right: 60 }, borders: { bottom: { color: C.rule, sz: 6 } } }),
-          cell([p([run("Category / Date:", { bold: true, color: C.textSoft, size: 8.7 })], { after: 0 })], { width: mW[2], pad: { top: 38, bottom: 45, left: 80, right: 60 }, borders: { bottom: { color: C.rule, sz: 6 } } }),
-          cell([p([run("Productivity (To-Do)  |  28 Dec 2026", { color: C.text, size: 8.7 })], { after: 0 })], { width: mW[3], pad: { top: 38, bottom: 45, left: 0, right: 0 }, borders: { bottom: { color: C.rule, sz: 6 } } }),
+          cell([p([run("Task:", { bold: true, color: C.textSoft, size: 8.7 })], { after: 0 })], { width: mW[0], pad: { top: 34, bottom: 32, left: 0, right: 60 }, borders: { bottom: { color: C.ruleLight, sz: 4 } } }),
+          cell([p([run("Week 1 — Plan Your App (Task 1 of 4)", { color: C.text, size: 8.7 })], { after: 0 })], { width: mW[1], pad: { top: 34, bottom: 32, left: 0, right: 60 }, borders: { bottom: { color: C.ruleLight, sz: 4 } } }),
+          cell([p([run("Category:", { bold: true, color: C.textSoft, size: 8.7 })], { after: 0 })], { width: mW[2], pad: { top: 34, bottom: 32, left: 80, right: 60 }, borders: { bottom: { color: C.ruleLight, sz: 4 } } }),
+          cell([p([run("Productivity (To-Do)", { color: C.text, size: 8.7 })], { after: 0 })], { width: mW[3], pad: { top: 34, bottom: 32, left: 0, right: 0 }, borders: { bottom: { color: C.ruleLight, sz: 4 } } }),
+        ],
+        [
+          cell([p([run("GitHub:", { bold: true, color: C.textSoft, size: 8.7 })], { after: 0 })], { width: mW[0], pad: { top: 34, bottom: 42, left: 0, right: 60 }, borders: { bottom: { color: C.rule, sz: 6 } } }),
+          cell(
+            [
+              p(
+                [
+                  linkRun(
+                    "https://github.com/swapnilmaurya10-crypto/Android-App-Development-Winter-Internship",
+                    "https://github.com/swapnilmaurya10-crypto/Android-App-Development-Winter-Internship",
+                    { size: 8.4 }
+                  ),
+                ],
+                { after: 0 }
+              ),
+            ],
+            { width: mW[1] + mW[2] + mW[3], gridSpan: 3, pad: { top: 34, bottom: 42, left: 0, right: 0 }, borders: { bottom: { color: C.rule, sz: 6 } } }
+          ),
         ],
       ],
       mW
@@ -327,7 +345,7 @@ function buildDocumentXml() {
   );
 
   // Section 1: Introduction
-  parts.push(h1("1. Introduction", { before: 170, after: 65 }));
+  parts.push(h1("1. Introduction", { before: 140, after: 60 }));
   parts.push(
     p(
       [
@@ -725,6 +743,20 @@ function buildDocumentXml() {
       )
     );
   });
+  parts.push(
+    p(
+      [
+        run("4.  Swapnil Maurya. ", { size: 8.3, color: C.text }),
+        run("TaskFlow — Android App Development Winter Internship (GitHub Repository). ", { italic: true, size: 8.3, color: C.textSoft }),
+        linkRun(
+          "https://github.com/swapnilmaurya10-crypto/Android-App-Development-Winter-Internship",
+          "https://github.com/swapnilmaurya10-crypto/Android-App-Development-Winter-Internship",
+          { size: 8.1 }
+        ),
+      ],
+      { left: 260, hanging: 260, after: 20, line: 215 }
+    )
+  );
 
   // Section Properties: US Letter, generous classic margins, titlePg so Page 1 has no running header
   const sectPr = `<w:sectPr>
@@ -774,7 +806,7 @@ function buildFooterXml() {
   ${table(
     [
       [
-        cell([p([run("Android App Development Winter Internship  •  YuvaIntern", { color: C.muted, size: 8 })], { after: 0, line: 190 })], {
+        cell([p([run("Swapnil Maurya  •  Android App Development Winter Internship (YuvaIntern)", { color: C.muted, size: 8 })], { after: 0, line: 190 })], {
           width: leftW,
           pad: { top: 45, bottom: 0, left: 0, right: 0 },
           borders: { top: { color: C.ruleLight, sz: 4 } },
@@ -872,7 +904,7 @@ ${linkRels}
 }
 
 function buildCorePropsXml() {
-  const now = "2026-12-29T17:02:00Z";
+  const now = "2026-12-29T17:19:00Z";
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
   xmlns:dc="http://purl.org/dc/elements/1.1/"
@@ -880,7 +912,7 @@ function buildCorePropsXml() {
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <dc:title>App Planning and Play Store Research Report — TaskFlow</dc:title>
   <dc:subject>Week 1 Deliverable — Android App Development Winter Internship</dc:subject>
-  <dc:creator>Android App Development Intern</dc:creator>
+  <dc:creator>Swapnil Maurya</dc:creator>
   <dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created>
   <dcterms:modified xsi:type="dcterms:W3CDTF">${now}</dcterms:modified>
 </cp:coreProperties>`;
